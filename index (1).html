@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainbloom - AI Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(90deg, rgb(250, 248, 255) 0%, rgb(250, 248, 255) 100%);
+            color: #131b2e;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(250, 248, 255, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(139.65deg, #004ac6 0%, #6b38d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #434655;
+            font-weight: 500;
+            font-size: 16px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a.active {
+            color: #004ac6;
+            border-bottom-color: #004ac6;
+        }
+
+        .nav-links a:hover {
+            color: #004ac6;
+        }
+
+        .btn-nav {
+            background: linear-gradient(134.99deg, #004ac6 0%, #6b38d4 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 15px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 96px;
+            padding: 64px 48px 128px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 20px 0;
+            letter-spacing: -0.96px;
+        }
+
+        .hero-content h1 .gradient {
+            background: linear-gradient(139.65deg, #004ac6 0%, #6b38d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: #434655;
+            margin: 22px 0;
+            line-height: 1.5;
+            max-width: 576px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 98, 66, 0.1);
+            padding: 6px 16px;
+            border-radius: 9999px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #006242;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(134.11deg, #004ac6 0%, #6b38d4 100%);
+            color: white;
+            border: none;
+            padding: 16.5px 32px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(195, 198, 215, 0.3);
+            color: #131b2e;
+            padding: 17px 33px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Image/Dashboard */
+        .hero-mockup {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 17px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .dashboard-header {
+            background: #f2f3ff;
+            border-bottom: 1px solid rgba(195, 198, 215, 0.2);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .dashboard-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: rgba(186, 26, 26, 0.4); }
+        .dot.purple { background: rgba(107, 56, 212, 0.4); }
+        .dot.green { background: rgba(0, 98, 66, 0.4); }
+
+        .dashboard-content {
+            background: white;
+            padding: 24px;
+            border-radius: 0 0 16px 16px;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 24px 25px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #434655;
+        }
+
+        .stat-number.blue { color: #004ac6; }
+        .stat-number.purple { color: #6b38d4; }
+        .stat-number.green { color: #006242; }
+        .stat-number.blue-light { color: #2563eb; }
+
+        /* Features Section */
+        .section {
+            padding: 48px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.96px;
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: #434655;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card {
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 33px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon.blue { background: rgba(0, 74, 198, 0.1); }
+        .feature-icon.purple { background: rgba(107, 56, 212, 0.1); }
+        .feature-icon.green { background: rgba(0, 98, 66, 0.1); }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 11px;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #434655;
+            line-height: 1.5;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #f2f3ff;
+            padding: 48px;
+        }
+
+        .form-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .form-left h2 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.96px;
+        }
+
+        .form-left p {
+            font-size: 16px;
+            color: #434655;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .audit-banner {
+            background: rgba(0, 74, 198, 0.1);
+            border: 1px solid rgba(0, 74, 198, 0.2);
+            border-radius: 24px;
+            padding: 48px 33px 33px;
+            margin-bottom: 48px;
+        }
+
+        .audit-banner h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #004ac6;
+            margin-bottom: 16px;
+        }
+
+        .audit-list {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .audit-item {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .audit-item::before {
+            content: "✓";
+            color: #006242;
+            font-weight: bold;
+            width: 15px;
+            height: 15px;
+        }
+
+        .btn-audit {
+            width: 100%;
+            background: linear-gradient(135deg, #004ac6 0%, #6b38d4 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-audit:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Form Right */
+        .form-right {
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 32px;
+            padding: 41px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #131b2e;
+        }
+
+        .form-input, .form-select {
+            background: #f2f3ff;
+            border: 1px solid transparent;
+            padding: 15px 13px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            color: #131b2e;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            background: #e0e7ff;
+            border-color: #004ac6;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 13px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        .form-full {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #131b2e;
+            color: #faf8ff;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: #1f2937;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-disclaimer {
+            text-align: center;
+            font-size: 10px;
+            color: #434655;
+            margin-top: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: #f2f3ff;
+            border-top: 1px solid rgba(195, 198, 215, 0.3);
+            padding: 48px;
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            gap: 24px;
+            padding-bottom: 33px;
+            border-bottom: 1px solid rgba(195, 198, 215, 0.1);
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #131b2e;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            color: #434655;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #004ac6;
+        }
+
+        .footer-company h4 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #004ac6;
+            margin-bottom: 16px;
+        }
+
+        .footer-company p {
+            color: #434655;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            background: #dae2fd;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: #004ac6;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 33px;
+            font-size: 12px;
+            color: #434655;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            text-align: center;
+            min-width: 300px;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .message.success {
+            border-left: 4px solid #006242;
+        }
+
+        .message.error {
+            border-left: 4px solid #ba1a1a;
+        }
+
+        .message h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .message.success h3 {
+            color: #006242;
+        }
+
+        .message.error h3 {
+            color: #ba1a1a;
+        }
+
+        .message p {
+            color: #434655;
+            font-size: 14px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 48px 24px 64px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                padding: 32px 24px;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .form-group {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">Brainbloom</a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <button class="btn-nav">Start Learning Free</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                <span>✓</span>
+                Swadeshi AI for Excellence
+            </div>
+            <h1>
+                Study <span class="gradient">Smarter</span>. Learn Your Way. Achieve More with AI.
+            </h1>
+            <p>
+                Brainbloom creates a personalized learning journey for every student. Get AI-powered study plans, adaptive quizzes, smart notes, voice learning, and productivity coaching designed to help you score better while studying smarter.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Start Learning Free →</button>
+                <button class="btn-secondary">▶ Watch Demo</button>
+            </div>
+        </div>
+        <div class="hero-mockup">
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <div class="dashboard-dots">
+                        <div class="dot red"></div>
+                        <div class="dot purple"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div style="font-size: 12px; color: #434655;">DASHBOARD_PREVIEW_V2.0</div>
+                </div>
+                <div class="dashboard-content">
+                    <div style="background: #f2f3ff; padding: 17px; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="background: rgba(0, 74, 198, 0.2); height: 16px; width: 96px; border-radius: 4px; margin-bottom: 16px;"></div>
+                        <div style="height: 8px; background: rgba(195, 198, 215, 0.2); border-radius: 4px; margin-bottom: 8px;"></div>
+                        <div style="height: 8px; background: rgba(195, 198, 215, 0.2); border-radius: 4px; width: 164px; margin-bottom: 8px;"></div>
+                        <div style="height: 8px; background: rgba(195, 198, 215, 0.2); border-radius: 4px; width: 131px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number blue">10K+</div>
+            <div class="stat-label">Practice Questions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number purple">AI</div>
+            <div class="stat-label">Learning Assistant</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number green">15+</div>
+            <div class="stat-label">Indian Languages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number blue-light">Boards</div>
+            <div class="stat-label">NCERT & State Support</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section" style="background: #faf8ff;">
+        <h2 class="section-title">Powerful AI Features</h2>
+        <p class="section-description">Everything you need to master your syllabus and beyond, built with indigenous intelligence.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue"></div>
+                <h3 class="feature-title">AI Personalized Learning</h3>
+                <p class="feature-desc">Adaptive algorithms that evolve as you learn, ensuring no topic is left unmastered.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple"></div>
+                <h3 class="feature-title">AI Study Planner</h3>
+                <p class="feature-desc">Smart calendars that automatically adjust based on your exam dates and actual progress.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green"></div>
+                <h3 class="feature-title">Multilingual AI Tutor</h3>
+                <p class="feature-desc">Learn in Hindi, Tamil, Bengali, or English. It explains complex concepts like Java or Physics naturally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="form-left">
+                <h2>Start Your Personalized Journey</h2>
+                <p>Join thousands of students who are reclaiming their time and scoring better with Brainbloom.</p>
+                
+                <div class="audit-banner">
+                    <h3>Book Your ₹1 Learning Assessment</h3>
+                    <ul class="audit-list">
+                        <li class="audit-item">Full Cognitive Learning Profile</li>
+                        <li class="audit-item">Syllabus Gap Analysis</li>
+                        <li class="audit-item">Personalized Study Roadmap</li>
+                    </ul>
+                    <button class="btn-audit">Claim Now for ₹1</button>
+                </div>
+            </div>
+
+            <div class="form-right">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <div class="form-field">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Aarav Sharma" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-full">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="+91 98XXX XXXXX" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        Get Started Free →
+                    </button>
+                    <p class="form-disclaimer">By joining, you agree to our Terms of Service and Privacy Policy.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section footer-company">
+                <h4>Brainbloom</h4>
+                <p>Empowering Indian Students with Swadeshi Intelligence.</p>
+                <div class="footer-socials">
+                    <button class="social-btn" title="LinkedIn">f</button>
+                    <button class="social-btn" title="Twitter">𝕏</button>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Platform</h3>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@brainbloom.ai">support@brainbloom.ai</a></li>
+                    <li><a href="tel:+91000000000">+91 000 000 0000</a></li>
+                    <li><a href="#">Tech Hub, Bengaluru, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Brainbloom. Empowering Indian Students with Swadeshi Intelligence.</p>
+        </div>
+    </footer>
+
+    <!-- Success/Error Message -->
+    <div id="message" class="message"></div>
+
+    <script>
+        const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0fP-Fmj3bABHbO0SgjZc1E-unQ3zVbnMlYIThr4XuEmFt1S_zO-am-uw4sLtSNXndxQ/exec';
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validate
+            if (!name || !email || !phone) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Disable button and show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with query parameters
+            const params = new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            const url = APPSCRIPT_URL + '?' + params.toString();
+
+            // Fetch with GET and no-cors
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                showSuccess('Form submitted successfully! Check your email for next steps.');
+                document.getElementById('contactForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Started Free →';
+            })
+            .catch(() => {
+                showError('There was an error submitting your form. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Started Free →';
+            });
+        }
+
+        function showSuccess(message) {
+            const messageEl = document.getElementById('message');
+            messageEl.className = 'message show success';
+            messageEl.innerHTML = `
+                <h3>✓ Success!</h3>
+                <p>${message}</p>
+            `;
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+
+        function showError(message) {
+            const messageEl = document.getElementById('message');
+            messageEl.className = 'message show error';
+            messageEl.innerHTML = `
+                <h3>⚠ Error</h3>
+                <p>${message}</p>
+            `;
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('href');
+                if (target !== '#') {
+                    const element = document.querySelector(target);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // CTA buttons
+        document.querySelectorAll('.btn-nav, .btn-primary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
